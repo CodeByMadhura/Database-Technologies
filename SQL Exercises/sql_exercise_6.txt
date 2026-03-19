@@ -1,0 +1,127 @@
+SQL Exercise 6
+
+
+1. Display all the Suppliers with the same Status as the supplier, ‘CLARK’.
+
+mysql> SELECT * FROM SUPPLIER WHERE Status = (SELECT Status FROM SUPPLIER WHERE Sname = 'CLARK');
++------+-------+--------+--------+
+| SNO  | Sname | Status | City   |
++------+-------+--------+--------+
+| S1   | SMITH |     20 | LONDON |
+| S4   | CLARK |     20 | LONDON |
++------+-------+--------+--------+
+2 rows in set (0.032 sec)
+
+
+2. Display all the Employees in the same department as the employee ‘MILLER’.
+
+mysql> SELECT *
+    -> FROM EMPLOYEES
+    -> WHERE Dept = (
+    -> SELECT Dept
+    -> FROM EMPLOYEES
+    -> WHERE Ename = 'MILLER'
+    -> );
++-------+--------+-------+--------+
+| EmpID | Ename  | Dept  | Salary |
++-------+--------+-------+--------+
+|     1 | SMITH  | SALES |   3000 |
+|     2 | ALLEN  | SALES |   3500 |
+|     3 | WARD   | SALES |   2800 |
+|     8 | MILLER | SALES |   3300 |
++-------+--------+-------+--------+
+4 rows in set (0.016 sec)
+
+
+3. Display all the Parts which have more Weight than all the Red parts.
+
+mysql> SELECT * FROM PARTS WHERE WEIGHT > ALL(SELECT WEIGHT FROM PARTS WHERE COLOR = 'RED');
++------+-------+-------+--------+-------+
+| PNO  | PNAME | COLOR | WEIGHT | CITY  |
++------+-------+-------+--------+-------+
+| P2   | BOLT  | GREEN |     17 | PARIS |
+| P3   | SCREW | BLUE  |     17 | ROME  |
++------+-------+-------+--------+-------+
+2 rows in set (0.010 sec)
+
+
+4. Display all the Projects going on in the same city as the project ‘OCR'.
+
+mysql> SELECT * FROM PROJECTS WHERE CITY = (SELECT CITY FROM PROJECTS WHERE JNAME = 'OCR');
++------+---------+--------+
+| JNO  | JNAME   | CITY   |
++------+---------+--------+
+| J3   | OCR     | ATHENS |
+| J4   | CONSOLE | ATHENS |
++------+---------+--------+
+2 rows in set (0.013 sec)
+
+
+5. Display all the Parts with Weight less than all the Green parts.
+
+mysql> SELECT * FROM PARTS WHERE WEIGHT < ALL(SELECT WEIGHT FROM PARTS WHERE COLOR = 'GREEN');
++------+-------+-------+--------+--------+
+| PNO  | PNAME | COLOR | WEIGHT | CITY   |
++------+-------+-------+--------+--------+
+| P1   | NUT   | RED   |     12 | LONDON |
+| P4   | SCREW | RED   |     14 | LONDON |
+| P5   | CAM   | BLUE  |     12 | PARIS  |
++------+-------+-------+--------+--------+
+3 rows in set (0.014 sec)
+
+
+6. Display the name of the Supplier who has sold the maximum Quantity (in one 
+sale).
+
+mysql> SELECT Sname FROM SUPPLIER JOIN SPJ ON SUPPLIER.SNO = SPJ.SNO WHERE Qty = (SELECT MAX(Qty) FROM SPJ);
++-------+
+| Sname |
++-------+
+| SMITH |
++-------+
+1 row in set (0.015 sec)
+
+
+7. Display the name of the Employee with the minimum Salary.
+
+mysql> SELECT Ename FROM EMPLOYEES WHERE Salary = (SELECT MIN(Salary) FROM EMPLOYEES);
++-------+
+| Ename |
++-------+
+| WARD  |
++-------+
+1 row in set (0.008 sec)
+
+
+8. Display the name of the Supplier who has sold the maximum overall Quantity (sum 
+of Sales)
+
+mysql> SELECT Sname FROM SUPPLIER JOIN SPJ ON SUPPLIER.SNO = SPJ.SNO GROUP BY SUPPLIER.SNO,Sname
+    -> HAVING SUM(Qty) = (SELECT MAX(TotalQty) FROM (SELECT Sum(Qty) AS TotalQty FROM SPJ GROUP BY SNO) AS T);
++-------+
+| Sname |
++-------+
+| SMITH |
++-------+
+1 row in set (0.055 sec)
+
+
+9. Display the name of the Department with the maximum number of Employees
+
+mysql> SELECT Dept
+    -> FROM EMPLOYEES
+    -> GROUP BY Dept
+    -> HAVING COUNT(*) = (
+    ->     SELECT MAX(EmpCount)
+    ->     FROM (
+    ->         SELECT COUNT(*) AS EmpCount
+    ->         FROM EMPLOYEES
+    ->         GROUP BY Dept
+    ->     ) AS T
+    -> );
++-------+
+| Dept  |
++-------+
+| SALES |
++-------+
+1 row in set (0.034 sec)

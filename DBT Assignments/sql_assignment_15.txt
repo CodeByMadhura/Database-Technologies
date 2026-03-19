@@ -1,0 +1,30 @@
+Assignment – 15
+Using Subqueries with DML Commands.
+
+
+1) Assume there is a table called Multicust, with all of the same column definitions 
+as Salespeople. Write a command that inserts all salespeople with more than one 
+customer into this table.
+
+mysql> INSERT INTO MULTICUST SELECT * FROM SALESPEOPLE WHERE Snum IN(SELECT Snum FROM CUSTOMERS GROUP BY Snum HAVING Count(*) > 1);
+ERROR 1146 (42S02): Table 'kharghar.multicust' doesn't exist
+mysql> CREATE TABLE MULTICUST LIKE SALESPEOPLE;
+Query OK, 0 rows affected, 1 warning (0.495 sec)
+
+mysql> INSERT INTO MULTICUST SELECT * FROM SALESPEOPLE WHERE Snum IN(SELECT Snum FROM CUSTOMERS GROUP BY Snum HAVING Count(*) > 1);
+Query OK, 2 rows affected (0.101 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+
+2) Write a command that deletes all customers with no current orders.
+
+mysql> DELETE FROM CUSTOMERS WHERE Cnum NOT IN(SELECT Cnum FROM ORDERS);
+Query OK, 1 row affected (0.075 sec)
+
+
+3) Write a command that increases by twenty percent the commissions of all 
+salespeople with total orders above Rs. 3,000.
+
+mysql> UPDATE SALESPEOPLE SET COMM = COMM * 1.2 WHERE Snum = (SELECT Snum FROM ORDERS GROUP BY Snum Having Sum(Amt) > 3000);
+Query OK, 1 row affected (0.104 sec)
+Rows matched: 1  Changed: 1  Warnings: 0

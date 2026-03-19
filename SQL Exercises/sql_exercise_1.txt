@@ -1,0 +1,321 @@
+SQL Exercise 1
+
+
+1. Create the table SEMP with the following structure:- 
+ 
+ EMPNO CHAR(4) 
+ EMPNAME CHAR(20) 
+ BASIC FLOAT 
+ DEPTNO CHAR(2) 
+ DEPTHEAD CHAR(4)
+
+
+mysql> use kharghar;
+Database changed
+mysql> CREATE TABLE SEMP(
+    -> EMPNO CHAR(4),
+    -> EMPNAME CHAR(20),
+    -> BASIC FLOAT,
+    -> DEPTNO CHAR(2),
+    -> DEPTHEAD CHAR(4)
+    -> );
+Query OK, 0 rows affected (0.399 sec)
+
+mysql> INSERT INTO SEMP VALUES
+    -> ('0001','SUNIL',6000,'10',NULL),
+    -> ('0002','HIREN',8000,'20',NULL),
+    -> ('0003','ALI',4000,'10','0001'),
+    -> ('0004','GEORGE',6000,'20','0002');
+Query OK, 4 rows affected (0.053 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> CREATE TABLE SDEPT(
+    -> DEPTNO CHAR(2),
+    -> DEPTNAME CHAR(15)
+    -> );
+Query OK, 0 rows affected (0.247 sec)
+
+
+mysql> INSERT INTO SDEPT VALUES('10','Development'),('20','Training');
+Query OK, 2 rows affected (0.070 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+
+mysql> CREATE TABLE SUPPLIER(
+    -> `S#`   VARCHAR(10),
+    -> Sname varchar(10),
+    -> Status INT,
+    -> City VARCHAR(20)
+    -> );
+Query OK, 0 rows affected (0.410 sec)
+
+mysql> INSERT INTO SUPPLIER VALUES
+    -> ('S1','SMITH',20,'LONDON'),
+    -> ('S2','JONES',10,'PARIS'),
+    -> ('S3','BLAKE',30,'PARIS'),
+    -> ('S4','CLARK',20,'LONDON'),
+    -> ('S5','ADAMS',30,'ATHENS');
+Query OK, 5 rows affected (0.332 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM SUPPLIER;
++------+-------+--------+--------+
+| S#   | Sname | Status | City   |
++------+-------+--------+--------+
+| S1   | SMITH |     20 | LONDON |
+| S2   | JONES |     10 | PARIS  |
+| S3   | BLAKE |     30 | PARIS  |
+| S4   | CLARK |     20 | LONDON |
+| S5   | ADAMS |     30 | ATHENS |
++------+-------+--------+--------+
+5 rows in set (0.008 sec)
+
+mysql> CREATE TABLE PARTS (
+    ->     PNO CHAR(2),
+    ->     PNAME CHAR(20),
+    ->     COLOR CHAR(10),
+    ->     WEIGHT INT,
+    ->     CITY CHAR(20)
+    -> );
+Query OK, 0 rows affected (0.444 sec)
+
+
+mysql> INSERT INTO PARTS VALUES
+    -> ('P1','NUT','RED',12,'LONDON'),
+    -> ('P2','BOLT','GREEN',17,'PARIS'),
+    -> ('P3','SCREW','BLUE',17,'ROME'),
+    -> ('P4','SCREW','RED',14,'LONDON'),
+    -> ('P5','CAM','BLUE',12,'PARIS');
+Query OK, 5 rows affected (0.072 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> CREATE TABLE PROJECTS (
+    ->     JNO CHAR(2),
+    ->     JNAME CHAR(20),
+    ->     CITY CHAR(20)
+    -> );
+Query OK, 0 rows affected (0.447 sec)
+
+mysql> INSERT INTO PROJECTS VALUES
+    -> ('J1','SORTER','PARIS'),
+    -> ('J2','DISPLAY','ROME'),
+    -> ('J3','OCR','ATHENS'),
+    -> ('J4','CONSOLE','ATHENS'),
+    -> ('J5','RAID','LONDON');
+Query OK, 5 rows affected (0.076 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> CREATE TABLE SPJ (
+    ->     SNO CHAR(2),
+    ->     PNO CHAR(2),
+    ->     JNO CHAR(2),
+    ->     QTY INT
+    -> );
+Query OK, 0 rows affected (0.252 sec)
+
+mysql> INSERT INTO SPJ VALUES
+    -> ('S1','P1','J1',200),
+    -> ('S1','P1','J4',700),
+    -> ('S2','P3','J1',400),
+    -> ('S2','P3','J2',200),
+    -> ('S3','P2','J2',200),
+    -> ('S4','P2','J4',300);
+Query OK, 6 rows affected (0.262 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+
+mysql> SELECT * FROM PARTS;
++------+-------+-------+--------+--------+
+| PNO  | PNAME | COLOR | WEIGHT | CITY   |
++------+-------+-------+--------+--------+
+| P1   | NUT   | RED   |     12 | LONDON |
+| P2   | BOLT  | GREEN |     17 | PARIS  |
+| P3   | SCREW | BLUE  |     17 | ROME   |
+| P4   | SCREW | RED   |     14 | LONDON |
+| P5   | CAM   | BLUE  |     12 | PARIS  |
++------+-------+-------+--------+--------+
+5 rows in set (0.014 sec)
+
+mysql> SELECT * FROM PROJECTS;
++------+---------+--------+
+| JNO  | JNAME   | CITY   |
++------+---------+--------+
+| J1   | SORTER  | PARIS  |
+| J2   | DISPLAY | ROME   |
+| J3   | OCR     | ATHENS |
+| J4   | CONSOLE | ATHENS |
+| J5   | RAID    | LONDON |
++------+---------+--------+
+5 rows in set (0.004 sec)
+
+mysql> SELECT * FROM SPJ;
++------+------+------+------+
+| SNO  | PNO  | JNO  | QTY  |
++------+------+------+------+
+| S1   | P1   | J1   |  200 |
+| S1   | P1   | J4   |  700 |
+| S2   | P3   | J1   |  400 |
+| S2   | P3   | J2   |  200 |
+| S3   | P2   | J2   |  200 |
+| S4   | P2   | J4   |  300 |
++------+------+------+------+
+6 rows in set (0.009 sec)
+
+5) Display all the data from the S table.
+
+mysql> SELECT * FROM SUPPLIER;
++------+-------+--------+--------+
+| S#   | Sname | Status | City   |
++------+-------+--------+--------+
+| S1   | SMITH |     20 | LONDON |
+| S2   | JONES |     10 | PARIS  |
+| S3   | BLAKE |     30 | PARIS  |
+| S4   | CLARK |     20 | LONDON |
+| S5   | ADAMS |     30 | ATHENS |
++------+-------+--------+--------+
+5 rows in set (0.008 sec)
+
+6) Display only the S# and SNAME fields from the S table.
+mysql> SELECT `S#` , SNAME FROM SUPPLIER;
++------+-------+
+| S#   | SNAME |
++------+-------+
+| S1   | SMITH |
+| S2   | JONES |
+| S3   | BLAKE |
+| S4   | CLARK |
+| S5   | ADAMS |
++------+-------+
+5 rows in set (0.012 sec)
+
+7) Display the PNAME and COLOR from the P table for the CITY=”London”.
+
+mysql> SELECT PNAME, COLOR FROM PARTS WHERE CITY='LONDON';
++-------+-------+
+| PNAME | COLOR |
++-------+-------+
+| NUT   | RED   |
+| SCREW | RED   |
++-------+-------+
+2 rows in set (0.017 sec)
+
+8) Display all the Suppliers from London.
+
+mysql> SELECT * FROM SUPPLIER WHERE CITY='LONDON';
++------+-------+--------+--------+
+| S#   | Sname | Status | City   |
++------+-------+--------+--------+
+| S1   | SMITH |     20 | LONDON |
+| S4   | CLARK |     20 | LONDON |
++------+-------+--------+--------+
+2 rows in set (0.011 sec)
+
+9) Display all the Suppliers from Paris or Athens.
+
+mysql> SELECT * FROM SUPPLiER WHERE CITY='Paris' OR CITY='Athens';
++------+-------+--------+--------+
+| S#   | Sname | Status | City   |
++------+-------+--------+--------+
+| S2   | JONES |     10 | PARIS  |
+| S3   | BLAKE |     30 | PARIS  |
+| S5   | ADAMS |     30 | ATHENS |
++------+-------+--------+--------+
+3 rows in set (0.007 sec)
+
+10) Display all the Projects in Athens.
+
+mysql> SELECT * FROM PROJECTS WHERE CITY='Athens';
++------+---------+--------+
+| JNO  | JNAME   | CITY   |
++------+---------+--------+
+| J3   | OCR     | ATHENS |
+| J4   | CONSOLE | ATHENS |
++------+---------+--------+
+2 rows in set (0.009 sec)
+
+
+11) Display all the Partnames with the weight between 12 and 14 (inclusive of both).
+
+mysql> SELECT PNAME FROM PARTS WHERE WEIGHT BETWEEN 12 AND 14;
++-------+
+| PNAME |
++-------+
+| NUT   |
+| SCREW |
+| CAM   |
++-------+
+3 rows in set (0.020 sec)
+
+
+12) Display all the Suppliers with a Status greater than or equal to 20.
+
+mysql> SELECT SNAME FROM SUPPLIER WHERE STATUS >= 20;
++-------+
+| SNAME |
++-------+
+| SMITH |
+| BLAKE |
+| CLARK |
+| ADAMS |
++-------+
+4 rows in set (0.182 sec)
+
+mysql> SELECT * FROM SUPPLIER WHERE STATUS >= 20;
++------+-------+--------+--------+
+| S#   | Sname | Status | City   |
++------+-------+--------+--------+
+| S1   | SMITH |     20 | LONDON |
+| S3   | BLAKE |     30 | PARIS  |
+| S4   | CLARK |     20 | LONDON |
+| S5   | ADAMS |     30 | ATHENS |
++------+-------+--------+--------+
+4 rows in set (0.011 sec)
+
+
+13) Display all the Suppliers except the Suppliers from London.
+
+mysql> SELECT * FROM SUPPLIER WHERE CITY NOT IN('London');
++------+-------+--------+--------+
+| S#   | Sname | Status | City   |
++------+-------+--------+--------+
+| S2   | JONES |     10 | PARIS  |
+| S3   | BLAKE |     30 | PARIS  |
+| S5   | ADAMS |     30 | ATHENS |
++------+-------+--------+--------+
+3 rows in set (0.048 sec)
+
+
+14) Display only the Cities from where the Suppliers come from.
+
+mysql> SELECT DISTINCT CITY FROM SUPPLIER;
++--------+
+| CITY   |
++--------+
+| LONDON |
+| PARIS  |
+| ATHENS |
++--------+
+3 rows in set (0.140 sec)
+
+
+15) Assuming that the Part Weight is in GRAMS, display the same in 
+MILLIGRAMS and KILOGRAMS.
+
+mysql> SELECT WEIGHT , WEIGHT * 1000 AS "MILLIGRAMS", WEIGHT / 1000 AS "KILOGRAMS" FROM PARTS;
++--------+------------+-----------+
+| WEIGHT | MILLIGRAMS | KILOGRAMS |
++--------+------------+-----------+
+|     12 |      12000 |    0.0120 |
+|     17 |      17000 |    0.0170 |
+|     17 |      17000 |    0.0170 |
+|     14 |      14000 |    0.0140 |
+|     12 |      12000 |    0.0120 |
++--------+------------+-----------+
+5 rows in set (0.049 sec)
+
+
+
+
+
+
+

@@ -1,0 +1,15 @@
+Assignment –2
+Introducing Relational Databases.
+
+
+1) Which field of the Customers table is the primary key?
+The CNUM (Customer Number) field is the primary key because it uniquely identifies each customer.
+
+2) What is the 4th column of the Customers table?
+The Rating field is the 4th column in the Customers table.
+
+3) What is another word for row? For column?
+Another word for a row is record (or tuple) and another word for a column is field (or attribute).
+
+4) Why isn’t it possible to see the first five rows of a table?
+Because rows in a relational table have no fixed order unless sorted using ORDER BY. So “first five rows” is not defined.

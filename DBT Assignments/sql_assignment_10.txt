@@ -1,0 +1,33 @@
+Assignment – 10
+Joining a Table to Itself.
+
+
+1) Write a query that produces all pairs of salespeople who are living in the same 
+city. Exclude combinations of salespeople with themselves as well as duplicate 
+rows with the order reversed.
+
+mysql> SELECT S1.Sname as SalesPeople1, S2.Sname as SalesPeople2, S1.City
+    -> FROM SALESPEOPLE S1 JOIN SALESPEOPLE S2
+    -> ON S1.City = S2.City
+    -> WHERE S1.Snum > S2.Snum ;
++--------------+--------------+--------+
+| SalesPeople1 | SalesPeople2 | City   |
++--------------+--------------+--------+
+| Motika       | Peel         | London |
++--------------+--------------+--------+
+1 row in set (0.091 sec)
+
+
+
+2) Write a query that produces the names and cities of all customers with the same 
+rating as Hoffman.
+
+mysql> SELECT C1.Cname, C1.City, C1.Rating FROM CUSTOMERS C1 JOIN CUSTOMERS C2 ON C1.Rating = C2.Rating WHERE C2.Cname = 'Hoffman';
++---------+--------+--------+
+| Cname   | City   | Rating |
++---------+--------+--------+
+| Hoffman | London |    100 |
+| Clemens | London |    100 |
+| Pereria | Rome   |    100 |
++---------+--------+--------+
+3 rows in set (0.011 sec)

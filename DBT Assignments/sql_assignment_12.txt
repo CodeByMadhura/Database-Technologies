@@ -1,0 +1,64 @@
+Assignment – 12
+Using the operators IN, ANY, and ALL.
+
+1) Write a query that selects all customers whose ratings are equal to or greater than 
+ANY of Serres’.
+
+
+mysql> SELECT Cname, Rating FROM CUSTOMERS WHERE Rating >= ANY(SELECT Rating FROM CUSTOMERS WHERE Cname = 'Serres');
+Empty set (0.069 sec)
+
+mysql> SELECT Cname, Rating
+    -> FROM CUSTOMERS
+    -> WHERE Rating >= ANY
+    ->       (SELECT Rating
+    ->        FROM CUSTOMERS
+    ->        WHERE Cname = 'Serres');
+Empty set (0.028 sec)
+
+
+2) Write a query using ANY or ALL that will find all salespeople who have no 
+customers located in their city. 
+
+mysql> SELECT Sname FROM SALESPEOPLE WHERE CITY <> ALL(SELECT CITY FROM CUSTOMERS);
++---------+
+| Sname   |
++---------+
+| Rifkin  |
+| Axelrod |
++---------+
+2 rows in set (0.016 sec)
+
+
+3) Write a query that selects all orders for amounts greater than any for the 
+customers in London.
+
+mysql> SELECT Onum, Amt FROM ORDERS WHERE Amt > ANY(SELECT Amt FROM ORDERS WHERE Cnum IN (SELECT Cnum FROM CUSTOMERS WHERE City = 'London'));
++------+---------+
+| Onum | Amt     |
++------+---------+
+| 3002 | 1900.10 |
+| 3005 | 5160.45 |
+| 3006 | 1098.16 |
+| 3009 | 1713.23 |
+| 3008 | 4723.00 |
+| 3010 | 1309.95 |
+| 3011 | 9891.88 |
++------+---------+
+7 rows in set (0.070 sec)
+
+4) Write the above query using MIN or MAX.
+
+mysql> SELECT Onum, Amt FROM ORDERS WHERE Amt > (SELECT MIN(Amt) FROM ORDERS WHERE Cnum IN(SELECT Cnum FROM CUSTOMERS WHERE City = 'London'));
++------+---------+
+| Onum | Amt     |
++------+---------+
+| 3002 | 1900.10 |
+| 3005 | 5160.45 |
+| 3006 | 1098.16 |
+| 3009 | 1713.23 |
+| 3008 | 4723.00 |
+| 3010 | 1309.95 |
+| 3011 | 9891.88 |
++------+---------+
+7 rows in set (0.019 sec)

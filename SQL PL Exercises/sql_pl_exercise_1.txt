@@ -1,0 +1,216 @@
+SQL-PL EXERCISE 1
+
+1. Write a program that computes the perimeter and the area of a rectangle. Define 
+your own values for the length and width. (Assuming that L and W are the length 
+and width of the rectangle, Perimeter = 2*(L+W) and Area = L*W. 
+ 
+Delimiter //
+create procedure rectangle()
+Begin
+declare L int;
+declare W int;
+declare area int;
+declare perimeter int;
+set L = 5;
+set W = 4;
+set area = L * W;
+set perimeter = 2*(L + W);
+select area as Area, perimeter as Perimeter;
+End //
+
+mysql> call rectangle();
++------+-----------+
+| Area | Perimeter |
++------+-----------+
+|   20 |        18 |
++------+-----------+
+1 row in set (0.021 sec)
+
+Query OK, 0 rows affected (0.055 sec)
+
+
+
+2. Write a program that declares an integer variable called num, assigns a value to it, 
+and computes and inserts into the tempp table the value of the variable itself, its 
+square, and its cube.
+
+delimiter //
+create procedure calculate_sq_cu()
+Begin
+declare num int default 10;
+declare sq int;
+declare cu int;
+set num = 7;
+set sq = num * num;
+set cu = num * num * num;
+insert into temp values(sq,cu);
+end //
+Query OK, 0 rows affected (0.073 sec)
+
+
+mysql> call calculate_sq_cu();
+Query OK, 1 row affected (0.126 sec)
+
+mysql> select * from temp;
++------+------+
+| sq   | cu   |
++------+------+
+|   49 |  343 |
++------+------+
+1 row in set (0.009 sec)
+
+
+
+3. Convert a temperature in Fahrenheit (F) to its equivalent in Celsius (C) and vice 
+versa. The required formulae are:- C= (F-32)*5/9 
+F= 9/5*C + 32
+
+delimiter //
+create procedure convert_temp()
+Begin
+declare temp_cel decimal(5,2);
+declare temp_far decimal(5,2);
+set temp_cel = 42;
+set temp_far = (9.0/5) * temp_cel + 32;
+select temp_cel as Celsius, temp_far as Farenheit;
+end //
+
+
+
+mysql> call convert_temp();
++---------+-----------+
+| Celsius | Farenheit |
++---------+-----------+
+|   42.00 |    107.60 |
++---------+-----------+
+1 row in set (0.020 sec)
+
+Query OK, 0 rows affected (0.060 sec)
+
+
+delimiter //
+create procedure convert_temp_new()
+Begin
+declare temp_cel decimal(5,2);
+declare temp_far decimal(5,2);
+set temp_far = 275;
+set temp_cel = (temp_far - 32) * (5.0/9);
+select temp_far as Faren, temp_cel as Cel;
+end //
+
+
+mysql> call convert_temp_new();
++--------+--------+
+| Faren  | Cel    |
++--------+--------+
+| 275.00 | 135.00 |
++--------+--------+
+1 row in set (0.021 sec)
+
+Query OK, 0 rows affected (0.038 sec)
+
+
+
+4. Convert a number of inches into yards, feet, and inches. For example, 124 inches 
+equals 3 yards, 1 foot, and 4 inches.
+
+delimiter //
+create procedure convert_inches(IN total_inches INT)
+Begin
+declare yards int;
+declare feet int;
+declare inches int;
+declare remaining int;
+set yards = total_inches DIV 36;
+set remaining = total_inches MOD 36;
+set feet = remaining DIV 12;
+set inches = remaining MOD 12;
+select yards as Yards, feet as Feet, inches as Inches;
+end //
+delimiter ;
+
+
+mysql> call convert_inches(124);
++-------+------+--------+
+| Yards | Feet | Inches |
++-------+------+--------+
+|     3 |    1 |      4 |
++-------+------+--------+
+1 row in set (0.019 sec)
+
+Query OK, 0 rows affected (0.067 sec)
+
+
+
+5. Write a program that enables a user to input an integer. The program should then 
+state whether the integer is evenly divisible by 5.
+
+delimiter //
+create procedure divisible(IN num INT)
+Begin
+  If num MOD 5 = 0 Then
+    Select 'Number is divisible by 5' as result;
+  Else
+    Select 'Number is not divisible by 5' as result;
+  end if;
+end //
+delimiter ;
+
+
+mysql> call divisible(25);
++--------------------------+
+| result                   |
++--------------------------+
+| Number is divisible by 5 |
++--------------------------+
+1 row in set (0.014 sec)
+
+Query OK, 0 rows affected (0.058 sec)
+
+mysql> call divisible(44);
++------------------------------+
+| result                       |
++------------------------------+
+| Number is not divisible by 5 |
++------------------------------+
+1 row in set (0.007 sec)
+
+Query OK, 0 rows affected (0.066 sec)
+
+
+
+6. Your block should read in two real numbers and tell whether the product of the two 
+numbers is equal to or greater than 100.
+
+delimiter //
+create procedure product_num(IN A decimal(10,2) , IN B decimal(10,2))
+Begin
+declare product decimal(10,2);
+set product = A * B;
+IF product > 100 THEN 
+  Select 'Product is equal to or greater than 100' as Result;
+ELSE
+  Select 'Product is less than 100' as Result;
+END IF;
+End //
+delimiter ;
+
+mysql> call product_num(15,9);
++-----------------------------------------+
+| Result                                  |
++-----------------------------------------+
+| Product is equal to or greater than 100 |
++-----------------------------------------+
+1 row in set (0.018 sec)
+
+Query OK, 0 rows affected (0.049 sec)
+
+mysql> call product_num(25.5,9);
++-----------------------------------------+
+| Result                                  |
++-----------------------------------------+
+| Product is equal to or greater than 100 |
++-----------------------------------------+
+1 row in set (0.007 sec)
+
+Query OK, 0 rows affected (0.075 sec)

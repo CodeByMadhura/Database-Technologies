@@ -1,0 +1,174 @@
+SQL Exercise 5
+
+1. Display the Supplier name and the Quantity sold.
+
+mysql> SELECT SUPPLIER.Sname, SPJ.Qty FROM SUPPLIER JOIN SPJ ON SUPPLIER.SNO = SPJ.SNO;
++-------+------+
+| Sname | Qty  |
++-------+------+
+| SMITH |  200 |
+| SMITH |  700 |
+| JONES |  400 |
+| JONES |  200 |
+| BLAKE |  200 |
+| CLARK |  300 |
++-------+------+
+6 rows in set (0.089 sec)
+
+
+2. Display the Part name and Quantity sold.
+
+mysql> SELECT PARTS.PNAME, SPJ.QTY FROM PARTS JOIN SPJ ON PARTS.PNO = SPJ.PNO;
++-------+------+
+| PNAME | QTY  |
++-------+------+
+| NUT   |  200 |
+| NUT   |  700 |
+| SCREW |  400 |
+| SCREW |  200 |
+| BOLT  |  200 |
+| BOLT  |  300 |
++-------+------+
+6 rows in set (0.023 sec)
+
+3. Display the Project name and Quantity sold.
+
+mysql> SELECT PROJECTS.JNAME, SPJ.QTY FROM PROJECTS JOIN SPJ ON PROJECTS.JNO = SPJ.JNO;
++---------+------+
+| JNAME   | QTY  |
++---------+------+
+| SORTER  |  200 |
+| CONSOLE |  700 |
+| SORTER  |  400 |
+| DISPLAY |  200 |
+| DISPLAY |  200 |
+| CONSOLE |  300 |
++---------+------+
+6 rows in set (0.010 sec)
+
+
+4. Display the Supplier name, Part name, Project name and Quantity sold.
+
+mysql> SELECT SUPPLIER.Sname, PARTS.Pname, PROJECTS.Jname, SPJ.Qty FROM SPJ JOIN SUPPLIER ON SUPPLIER.SNO = SPJ.SNO JOIN PARTS ON PARTS.PNO = SPJ.PNO JOIN PROJECTS ON PROJECTS.JNO = SPJ.JNO;
++-------+-------+---------+------+
+| Sname | Pname | Jname   | Qty  |
++-------+-------+---------+------+
+| JONES | SCREW | SORTER  |  400 |
+| SMITH | NUT   | SORTER  |  200 |
+| JONES | SCREW | DISPLAY |  200 |
+| BLAKE | BOLT  | DISPLAY |  200 |
+| CLARK | BOLT  | CONSOLE |  300 |
+| SMITH | NUT   | CONSOLE |  700 |
++-------+-------+---------+------+
+6 rows in set (0.018 sec)
+
+
+5. Display the Supplier name, Supplying Parts to a Project in the same City.
+
+mysql> SELECT SUPPLIER.Sname, PARTS.Pname, PROJECTS.City FROM SPJ
+    -> JOIN SUPPLIER ON SPJ.SNO = SUPPLIER.SNO
+    -> JOIN PARTS ON SPJ.PNO = PARTS.PNO
+    -> JOIN PROJECTS ON SPJ.JNO = PROJECTS.JNO
+    -> WHERE SUPPLIER.City = PROJECTS.City;
++-------+-------+-------+
+| Sname | Pname | City  |
++-------+-------+-------+
+| JONES | SCREW | PARIS |
++-------+-------+-------+
+1 row in set (0.014 sec)
+
+
+
+6. Display the Part name that is ‘Red’ is color, and the Quantity sold.
+
+mysql> SELECT PARTS.Pname, Qty FROM PARTS JOIN SPJ ON PARTS.PNO = SPJ.PNO WHERE COLOR = 'RED';
++-------+------+
+| Pname | Qty  |
++-------+------+
+| NUT   |  200 |
+| NUT   |  700 |
++-------+------+
+2 rows in set (0.021 sec)
+
+
+7. Display all the Quantity sold by Suppliers with the Status = 20.
+
+mysql> SELECT SUPPLIER.STATUS, SPJ.QTY FROM SUPPLIER JOIN SPJ ON SUPPLIER.SNO = SPJ.SNO WHERE Status = 20;
++--------+------+
+| STATUS | QTY  |
++--------+------+
+|     20 |  200 |
+|     20 |  700 |
+|     20 |  300 |
++--------+------+
+3 rows in set (0.015 sec)
+
+
+8. Display all the Parts and Quantity with a Weight > 14.
+
+mysql> SELECT PARTS.PNAME, SPJ.QTY FROM PARTS JOIN SPJ ON PARTS.PNO = SPJ.PNO WHERE WEIGHT > 14;
++-------+------+
+| PNAME | QTY  |
++-------+------+
+| SCREW |  400 |
+| SCREW |  200 |
+| BOLT  |  200 |
+| BOLT  |  300 |
++-------+------+
+4 rows in set (0.012 sec)
+
+
+
+9. Display all the Project names and City, which has bought more than 500 Parts.
+
+mysql> SELECT Jname, City FROM PROJECTS JOIN SPJ ON PROJECTS.JNO = SPJ.JNO GROUP BY Jname, City HAVING Sum(Qty) > 500;
++---------+--------+
+| Jname   | City   |
++---------+--------+
+| SORTER  | PARIS  |
+| CONSOLE | ATHENS |
++---------+--------+
+2 rows in set (0.099 sec)
+
+
+10. Display all the Part names and Quantity sold that have a Weight less than 15.
+
+
+mysql> SELECT Pname, Qty FROM PARTS JOIN SPJ ON PARTS.PNO = SPJ.PNO WHERE WEIGHT < 15;
++-------+------+
+| Pname | Qty  |
++-------+------+
+| NUT   |  200 |
+| NUT   |  700 |
++-------+------+
+2 rows in set (0.198 sec)
+
+
+11. Display all the Employee names and the name of their Managers.
+
+mysql> SELECT E.Ename AS Employee,
+    ->        M.Ename AS Manager
+    -> FROM EMPLOYEE E
+    -> JOIN EMPLOYEE M
+    -> ON E.ManagerID = M.EmpID;
++----------+---------+
+| Employee | Manager |
++----------+---------+
+| Blake    | King    |
+| Clark    | King    |
+| Scott    | Blake   |
+| Ford     | Blake   |
+| Smith    | Clark   |
++----------+---------+
+5 rows in set (0.012 sec)
+
+
+Same table EMPLOYEE used twice.
+
+E → Employee
+
+M → Manager
+
+E.ManagerID = M.EmpID connects employee to their manager.
+
+

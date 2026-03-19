@@ -1,0 +1,45 @@
+SQL Practice Queries 
+1. SELECT ..... display the ENAMEs with the initial letter capital.
+e.g.
+EMP
+------
+ENAME
+-----------
+SCOTT
+KING
+ 
+output
+----------
+Scott
+King
+
+mysql> CREATE TABLE EMP (ENAME VARCHAR(20));
+Query OK, 0 rows affected (1.090 sec)
+
+mysql> INSERT INTO EMP VALUES('SCOTT'),('KING');
+Query OK, 2 rows affected (0.146 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT CONCAT(UPPER(SUBSTR(ENAME,1,1)), LOWER(SUBSTR(ENAME,2))) AS OUTPUT FROM EMP;
++--------+
+| OUTPUT |
++--------+
+| Scott  |
+| King   |
++--------+
+2 rows in set (0.008 sec)
+
+
+2. SELECT ..... display the ENAMEs centre-justified. Assume screen 
+width is 60 characters.
+e.g.
+ENAME
+----------
+SCOTT
+KING
+ 
+output
+---------
+28 *'s SCOTT 27 *'s
+28 *'s KING 28 *'s
+

@@ -1,0 +1,167 @@
+SQL Exercise 4
+
+
+1. Display the minimum Status in the Supplier table
+
+mysql> SELECT MIN(STATUS) FROM SUPPLIER;
++-------------+
+| MIN(STATUS) |
++-------------+
+|          10 |
++-------------+
+1 row in set (1.057 sec)
+
+
+2. Display the maximum Weight in the Parts table.
+
+mysql> SELECT MAX(WEIGHT) FROM PARTS;
++-------------+
+| MAX(WEIGHT) |
++-------------+
+|          17 |
++-------------+
+1 row in set (0.282 sec)
+
+
+3. Display the average Weight of the Parts.
+
+mysql> SELECT AVG(WEIGHT) FROM PARTS;
++-------------+
+| AVG(WEIGHT) |
++-------------+
+|     14.4000 |
++-------------+
+1 row in set (0.019 sec)
+
+
+4. Display the total Quantity sold for part ‘P1’.
+
+mysql> SELECT SUM(QTY) AS TOTAL_QUANTITY FROM SPJ WHERE `PNO` = 'P1';
++----------------+
+| TOTAL_QUANTITY |
++----------------+
+|            900 |
++----------------+
+1 row in set (0.011 sec)
+
+
+5. Display the total Quantity sold for each part.
+
+mysql> SELECT PNO,SUM(QTY) AS TOTAL_QUANTITY FROM SPJ GROUP BY PNO;
++------+----------------+
+| PNO  | TOTAL_QUANTITY |
++------+----------------+
+| P1   |            900 |
+| P3   |            600 |
+| P2   |            500 |
++------+----------------+
+3 rows in set (0.009 sec)
+
+
+6. Display the average Quantity sold for each part.
+
+mysql> SELECT PNO, AVG(QTY) AS AVERAGE_QUANTITY  FROM SPJ GROUP BY PNO;
++------+------------------+
+| PNO  | AVERAGE_QUANTITY |
++------+------------------+
+| P1   |         450.0000 |
+| P3   |         300.0000 |
+| P2   |         250.0000 |
++------+------------------+
+3 rows in set (0.025 sec)
+
+
+7. Display the maximum Quantity sold for each part, provided the maximum Quantity 
+is greater than 800. 
+
+mysql> SELECT PNO, MAX(QTY) AS MAXIMUM_QUANTITY FROM SPJ GROUP BY PNO HAVING MAX(QTY) > 800;
+Empty set (0.015 sec)
+
+8. Display the Status and the count of Suppliers with that Status.
+
+mysql> SELECT Status, Count(Status) FROM SUPPLIER GROUP BY Status ORDER BY Status;
++--------+---------------+
+| Status | Count(Status) |
++--------+---------------+
+|     10 |             1 |
+|     20 |             2 |
+|     30 |             2 |
++--------+---------------+
+3 rows in set (0.021 sec)
+
+
+9. Display the count of Projects going on in different cities.
+
+mysql> SELECT City, COUNT(JNO) as Projects_Count from PROJECTS GROUP BY CITY;
++--------+----------------+
+| City   | Projects_Count |
++--------+----------------+
+| PARIS  |              1 |
+| ROME   |              1 |
+| ATHENS |              2 |
+| LONDON |              1 |
++--------+----------------+
+4 rows in set (0.032 sec)
+
+
+10. What is the difference between COUNT(Status) and COUNT(*) ?
+
+COUNT(Status) → counts only the rows where the Status column is NOT NULL.
+
+COUNT(*) → counts all rows, regardless of whether any column is NULL.
+
+Use COUNT(Status) to ignore NULLs in that column; use COUNT(*) to get total rows.
+
+
+
+11. Display the Status and the Count of Suppliers with that Status in the following format 
+as shown below:- 
+ 
+Status Count 
+Ten 1 
+Twenty 2 
+Thirty 3
+
+mysql> SELECT
+    ->     CASE
+    ->         WHEN Status = 10 THEN 'Ten'
+    ->         WHEN Status = 20 THEN 'Twenty'
+    ->         WHEN Status = 30 THEN 'Thirty'
+    ->         ELSE 'Others'
+    ->     END AS Status,
+    ->     COUNT(*) AS Count
+    -> FROM SUPPLIER
+    -> GROUP BY Status
+    -> ORDER BY Status;
++--------+-------+
+| Status | Count |
++--------+-------+
+| Ten    |     1 |
+| Thirty |     2 |
+| Twenty |     2 |
++--------+-------+
+3 rows in set, 1 warning (0.030 sec)
+
+
+mysql> SELECT
+    ->     CASE
+    ->         WHEN Status = 10 THEN 'Ten'
+    ->         WHEN Status = 20 THEN 'Twenty'
+    ->         WHEN Status = 30 THEN 'Thirty'
+    ->         ELSE 'Others'
+    ->     END AS Status,
+    ->     COUNT(*) AS Count
+    -> FROM SUPPLIER
+    -> GROUP BY Status
+    -> ORDER BY MIN(Status);
++--------+-------+
+| Status | Count |
++--------+-------+
+| Ten    |     1 |
+| Twenty |     2 |
+| Thirty |     2 |
++--------+-------+
+3 rows in set, 1 warning (0.011 sec)
+
+
+ 

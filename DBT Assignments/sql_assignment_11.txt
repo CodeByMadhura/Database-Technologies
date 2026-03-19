@@ -1,0 +1,40 @@
+Assignment – 11
+Subqueries.
+
+1) Write a query that uses a subquery to obtain all orders for the customer named 
+Cisneros. Assume you do not know his customer number (cnum).
+
+mysql> SELECT * FROM ORDERS WHERE Cnum = (SELECT Cnum FROM CUSTOMERS WHERE Cname = 'Cisneros');
++------+---------+------------+------+------+
+| Onum | Amt     | Odate      | Cnum | Snum |
++------+---------+------------+------+------+
+| 3001 |   18.69 | 1990-10-03 | 2008 | 1007 |
+| 3006 | 1098.16 | 1990-10-03 | 2008 | 1007 |
++------+---------+------------+------+------+
+2 rows in set (0.025 sec)
+
+
+2) Write a query that produces the names and ratings of all customers who have 
+above-average orders.
+
+mysql> SELECT Cname, Rating FROM CUSTOMERS WHERE Cnum IN (SELECT Cnum FROM ORDERS WHERE Amt > (SELECT AVG(Amt) FROM ORDERS));
++---------+--------+
+| Cname   | Rating |
++---------+--------+
+| Liu     |    200 |
+| Clemens |    100 |
++---------+--------+
+2 rows in set (0.308 sec)
+
+
+3) Write a query that selects the total amount in orders for each salesperson for 
+whom this total is greater than the amount of the largest order in the table.
+
+mysql> SELECT Sname FROM SALESPEOPLE WHERE Snum IN (SELECT Snum FROM ORDERS GROUP BY Snum HAVING Sum(Amt) > (SELECT Max(Amt) FROM ORDERS));
++-------+
+| Sname |
++-------+
+| Peel  |
++-------+
+1 row in set (0.128 sec)
+

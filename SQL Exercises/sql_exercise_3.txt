@@ -1,0 +1,157 @@
+SQL Exercise 3 
+
+1. Display all the Supplier names with the initial letter capital.
+
+mysql> SELECT SNAME, CONCAT(UPPER(SUBSTR(SNAME,1,1)),LOWER(SUBSTR(SNAME,2))) AS "INICAP" FROM SUPPLIER;
++-------+--------+
+| SNAME | INICAP |
++-------+--------+
+| SMITH | Smith  |
+| JONES | Jones  |
+| BLAKE | Blake  |
+| CLARK | Clark  |
+| ADAMS | Adams  |
++-------+--------+
+5 rows in set (0.124 sec)
+
+
+2. Display all the Supplier names in upper case.
+
+mysql> SELECT SNAME, UPPER(SNAME) AS "NEW" FROM SUPPLIER;
++-------+-------+
+| SNAME | NEW   |
++-------+-------+
+| SMITH | SMITH |
+| JONES | JONES |
+| BLAKE | BLAKE |
+| CLARK | CLARK |
+| ADAMS | ADAMS |
++-------+-------+
+5 rows in set (0.010 sec)
+
+
+3. Display all the Supplier names in lower case.
+
+mysql> SELECT SNAME, LOWER(SNAME) AS "UPDATED" FROM SUPPLIER;
++-------+---------+
+| SNAME | UPDATED |
++-------+---------+
+| SMITH | smith   |
+| JONES | jones   |
+| BLAKE | blake   |
+| CLARK | clark   |
+| ADAMS | adams   |
++-------+---------+
+5 rows in set (0.009 sec)
+
+
+4. Display all the Supplier names padded to 25 characters, with spaces on the left.
+
+mysql> SELECT LPAD(SNAME,25,' ') AS "RJUST" FROM SUPPLIER;
++---------------------------+
+| RJUST                     |
++---------------------------+
+|                     SMITH |
+|                     JONES |
+|                     BLAKE |
+|                     CLARK |
+|                     ADAMS |
++---------------------------+
+5 rows in set (0.064 sec)
+
+
+5. Display all the Supplier names (with ‘la’ replaced by ‘ro’). 
+ HINT: REPLACE.
+
+mysql> SELECT replace(Sname,'LA','RO') as Supplier_name from SUPPLIER;
++---------------+
+| Supplier_name |
++---------------+
+| SMITH         |
+| JONES         |
+| BROKE         |
+| CRORK         |
+| ADAMS         |
++---------------+
+5 rows in set (0.010 sec)
+
+6. Implement the above command such that ‘l’ is replaced with ‘r’ and ‘a’ is replaced
+with ‘o’. 
+
+mysql> SELECT replace(replace(Sname, 'L', 'R'), 'A','O') as NEW_NAME FROM SUPPLIER;
++----------+
+| NEW_NAME |
++----------+
+| SMITH    |
+| JONES    |
+| BROKE    |
+| CRORK    |
+| ODOMS    |
++----------+
+5 rows in set (0.021 sec)
+
+
+7. Display the Supplier names and the lengths of the names
+
+mysql> SELECT Sname, length(Sname) as Len FROM SUPPLIER;
++-------+------+
+| Sname | Len  |
++-------+------+
+| SMITH |    5 |
+| JONES |    5 |
+| BLAKE |    5 |
+| CLARK |    5 |
+| ADAMS |    5 |
++-------+------+
+5 rows in set (0.040 sec)
+
+
+8. Use the soundex function to search for a supplier by the name of ‘BLOKE’.
+
+mysql> SELECT * FROM SUPPLIER WHERE SOUNDEX(Sname) = SOUNDEX('BLOKE');
++------+-------+--------+-------+
+| S#   | Sname | Status | City  |
++------+-------+--------+-------+
+| S3   | BLAKE |     30 | PARIS |
++------+-------+--------+-------+
+1 row in set (0.044 sec)
+ 
+
+9. Display the Supplier name and the status (as Ten, Twenty, Thirty, etc.).
+
+mysql> SELECT Sname,
+    -> case
+    -> when status = 10 then 'Ten'
+    -> when status = 20 then 'Twenty'
+    -> when status = 30 then 'Thirty'
+    -> else 'Others'
+    -> end "STATUS_NEW"
+    -> FROM SUPPLIER;
++-------+------------+
+| Sname | STATUS_NEW |
++-------+------------+
+| SMITH | Twenty     |
+| JONES | Ten        |
+| BLAKE | Thirty     |
+| CLARK | Twenty     |
+| ADAMS | Thirty     |
++-------+------------+
+5 rows in set (0.009 sec)
+
+
+10. Display the current day (e.g. Thursday).
+
+mysql> SELECT dayname(sysdate()) from dual;
++--------------------+
+| dayname(sysdate()) |
++--------------------+
+| Friday             |
++--------------------+
+1 row in set (0.069 sec)
+
+
+
+
+
+
+

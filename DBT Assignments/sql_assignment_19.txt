@@ -1,0 +1,53 @@
+Assignment – 19
+Views
+
+
+1) Create a view that shows all of the customers who have the highest ratings.
+
+
+CREATE VIEW v1 AS
+SELECT *
+FROM CUSTOMERS
+WHERE Rating = (SELECT MAX(Rating) FROM CUSTOMERS);
+
+
+2) Create a view that shows the number of salespeople in each city.
+
+
+CREATE VIEW V2 AS
+SELECT CITY, COUNT(Snum) AS total_salespeople
+FROM SALESPEOPLE
+GROUP BY CITY;
+
+
+
+3) Create a view that shows the average and total orders for each salesperson after 
+his or her name. Assume all names are unique.
+
+
+CREATE VIEW V3 AS
+SELECT S.SNAME,
+       COUNT(O.ONUM) AS total_orders,
+       AVG(O.AMT) AS avg_order_amount
+FROM SALESPEOPLE S
+JOIN ORDERS O
+ON S.SNUM = O.SNUM
+GROUP BY S.SNAME;
+
+
+4) Create a view that shows each salesperson with multiple customers.
+
+
+CREATE VIEW V4 AS 
+SELECT SNAME, COUNT(Cnum) as multiple_customers
+FROM SALESPEOPLE
+GROUP BY Cnum;
+
+CREATE VIEW V4 AS
+SELECT S.SNAME,
+       COUNT(C.CNUM) AS total_customers
+FROM SALESPEOPLE S
+JOIN CUSTOMERS C
+ON S.SNUM = C.SNUM
+GROUP BY S.SNAME
+HAVING COUNT(C.CNUM) > 1;
